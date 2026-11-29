@@ -1,7 +1,4 @@
 ---
-homebrew_taps:
-  - hashicorp/tap
-
 homebrew_cask_apps:
   - claude-code@latest
   - cloudflare-warp
@@ -24,6 +21,7 @@ homebrew_cask_apps:
   # System Monitor
   - stats
 
+# ansible 本体は Makefile の init ターゲットがインストールする
 homebrew_packages:
   - act
   - ansible-lint
@@ -51,13 +49,14 @@ homebrew_packages:
   - gh
   - git
   - git-delta
+  # gitconfig の filter が参照する
+  - git-lfs
   - gpg
   - terraform-ls
   - httpie
   - jnv
   - jq
   - trivy
-  - k6
   - luarocks
   - minikube
   # asdf alternative
@@ -67,12 +66,13 @@ homebrew_packages:
   - node
   - openssl
   - protobuf
+  # neovim の python3_host_prog が参照する
+  - python@3.13
   - python3
   # ansible.builtin.pip が必要とする packaging は、モジュールを実行する Python
   # (= ansible-playbook の Python) に ansible-core の依存として入っているため
   # python-packaging は管理しない
   # - reattach-to-user-namespace
-  # https://github.com/yamadashy/repomix
   - ripgrep
   - shellcheck
   - starship
