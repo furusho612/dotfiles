@@ -11,6 +11,7 @@ homebrew_cask_apps:
   - google-chrome
   - google-cloud-sdk
   - jetbrains-toolbox
+  - rex-app
   - slack
   - wireshark
   - zoom
