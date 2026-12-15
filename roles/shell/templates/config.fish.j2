@@ -86,6 +86,11 @@ if type -q bat
     alias cat "bat --wrap auto --theme=Coldark-Dark --paging=never"
 end
 
+# ripgrep
+if type -q rg
+    alias grep "rg"
+end
+
 # Git
 alias g "git"
 alias gcd "cd (git rev-parse --show-toplevel)"
