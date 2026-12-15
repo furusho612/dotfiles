@@ -33,7 +33,6 @@ homebrew_packages:
   - cmake
   - colordiff
   - coreutils
-  - cloudflare-wrangler
   - deno
   - diffutils
   - duckdb
@@ -82,6 +81,7 @@ homebrew_packages:
   - urlview
   - vim
   - wget
+  - wrangler
   - wxwidgets
   - yarn
   - yq
