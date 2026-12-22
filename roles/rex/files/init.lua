@@ -9,6 +9,12 @@ rex.bind("cmd+u", "pane.split.up")
 rex.bind("cmd+z", "pane.zoom")
 rex.bind("cmd+x", "pane.close")
 
+-- ペイン間のフォーカス移動。Vim の方向キーに合わせる。wrap の既定値は true なので明示的に切る
+rex.bind("ctrl+alt+h", "pane.focus", { direction = "left", wrap = false })
+rex.bind("ctrl+alt+j", "pane.focus", { direction = "down", wrap = false })
+rex.bind("ctrl+alt+k", "pane.focus", { direction = "up", wrap = false })
+rex.bind("ctrl+alt+l", "pane.focus", { direction = "right", wrap = false })
+
 -- ペインのリサイズ。Vim の方向キーに合わせて divider を動かす。amount は省略時 5
 rex.bind("ctrl+cmd+h", "pane.resize", { direction = "left" })
 rex.bind("ctrl+cmd+j", "pane.resize", { direction = "down" })
