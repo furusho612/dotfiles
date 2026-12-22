@@ -12,6 +12,13 @@
     state: link
     force: true
 
+- name: Set agent-status.lua
+  ansible.builtin.file:
+    src: "{{ rex_src_config_dir }}/agent-status.lua"
+    dest: "{{ rex_dest_config_dir }}/agent-status.lua"
+    state: link
+    force: true
+
 - name: Read current Rex defaults
   ansible.builtin.command:
     cmd: /usr/bin/defaults export com.superlogical.rex -
