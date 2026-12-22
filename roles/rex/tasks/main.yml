@@ -1,0 +1,42 @@
+---
+- name: Create rex config directory
+  ansible.builtin.file:
+    path: "{{ rex_dest_config_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Set init.lua
+  ansible.builtin.file:
+    src: "{{ rex_src_config_dir }}/init.lua"
+    dest: "{{ rex_dest_config_dir }}/init.lua"
+    state: link
+    force: true
+
+- name: Read current Rex defaults
+  ansible.builtin.command:
+    cmd: /usr/bin/defaults export com.superlogical.rex -
+  register: rex_defaults_export
+  changed_when: false
+  failed_when: false
+
+- name: Set Rex custom theme data
+  ansible.builtin.command:
+    cmd: /usr/bin/defaults write com.superlogical.rex Workspace.customThemes -data {{ rex_custom_themes_hex }}
+  vars:
+    rex_custom_themes_hex: >-
+      {{ (lookup('pipe', '/usr/bin/xxd -p -c 1000000 ' ~ (rex_src_config_dir ~ '/tokyonight.json')) | trim) | regex_replace('0a$', '') }}
+  changed_when: true
+  when: >-
+    (lookup('file', rex_src_config_dir ~ '/tokyonight.json') | b64encode)
+    not in (rex_defaults_export.stdout | default('') | replace('\n', '') | replace('\t', '') | replace(' ', ''))
+
+- name: Set Rex app defaults
+  community.general.osx_defaults:
+    domain: com.superlogical.rex
+    key: "{{ rex_app_default_item.key }}"
+    type: "{{ rex_app_default_item.type }}"
+    value: "{{ rex_app_default_item.value }}"
+    state: present
+  loop: "{{ rex_app_defaults }}"
+  loop_control:
+    loop_var: rex_app_default_item

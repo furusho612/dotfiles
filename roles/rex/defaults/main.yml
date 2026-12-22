@@ -1,0 +1,53 @@
+---
+rex_src_config_dir: "{{ role_path }}/files"
+rex_dest_config_dir: "{{ ansible_env.HOME }}/.config/rex"
+
+# Ghostty の theme = "tokyonight" を Rex に取り込んだカスタムテーマ
+rex_theme_id: "custom-9FA2989C-D65A-4649-B49E-F88E2279BA35"
+
+# Ghostty の設定と揃える Rex アプリの外観設定。
+# Ghostty 側の値は roles/ghostty/files/config を正とする。
+rex_app_defaults:
+  # Ghostty の theme = "tokyonight" はダークテーマなので dark に固定する
+  - key: Workspace.appearance
+    type: string
+    value: dark
+  - key: Workspace.darkThemeID
+    type: string
+    value: "{{ rex_theme_id }}"
+  # Ghostty の font-family = "JetBrains Mono Nerd Font Mono" に対応する Rex のファミリー名
+  - key: Workspace.terminalFontName
+    type: string
+    value: "JetBrainsMono Nerd Font Mono"
+  - key: Workspace.terminalFontPointSize
+    type: float
+    value: 12.0
+  # Ghostty の font-feature = -calt、-dlig に合わせてリガチャを無効にする
+  - key: Workspace.terminalAllowsLigatures
+    type: bool
+    value: false
+  # Ghostty の macos-option-as-alt = true に合わせる
+  - key: Workspace.terminalOptionKeyBehavior
+    type: string
+    value: actsAsAlt
+  # Ghostty の unfocused-split-opacity = 0.85 より減光を強め、非フォーカスペインを 50% で表示する
+  - key: Workspace.fadesInactivePanes
+    type: bool
+    value: true
+  - key: Workspace.inactivePaneContentOpacity
+    type: float
+    value: 0.5
+  - key: Workspace.inactivePaneSurfaceOpacity
+    type: float
+    value: 0.5
+  # Ghostty の background-opacity = 0.85 (透明度 15%) より透過を強め、透明度 60% にする
+  - key: Workspace.usesAdvancedCustomization
+    type: bool
+    value: true
+  - key: Workspace.windowTransparencyPercent
+    type: int
+    value: 60
+  # Ghostty の background-blur-radius = 20 を当てる。Rex はシステムの blur に対する割合で指定する
+  - key: Workspace.windowBlurPercent
+    type: int
+    value: 20
